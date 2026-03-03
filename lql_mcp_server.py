@@ -49,10 +49,11 @@ LQL_DOC_URLS = {
 class LQLDocManager:
     """Manages fetching and caching LQL documentation."""
     def __init__(self):
-        self.cache_dir = ".lql_docs_cache"
+        #self.cache_dir = ".lql_docs_cache"
+        self.cache_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".lql_docs_cache")  # line changed
         self.docs = {}
         if not os.path.exists(self.cache_dir):
-            os.makedirs(self.cache_dir)
+            os.makedirs(self.cache_dir, exist_ok=True)  # line changed
 
     async def get_doc(self, key: str) -> str:
         """Fetch a specific doc page from cache or URL."""
