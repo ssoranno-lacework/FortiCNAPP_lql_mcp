@@ -1,0 +1,12 @@
+services:
+  lql-mcp:
+    build: .
+    image: forticnapp-lql-mcp:local
+    env_file:
+      - .env
+    stdin_open: true
+    tty: true
+    init: true
+    volumes:
+      # Persist downloaded LQL docs cache between runs
+      - ./.lql_docs_cache:/app/.lql_docs_cache

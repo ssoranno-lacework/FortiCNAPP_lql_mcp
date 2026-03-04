@@ -3,12 +3,23 @@ The server runs as an MCP (Model Context Protocol) tool that provides FortiCNAPP
 
 ## Project Setup
 
-### Pre requisite
-# Check for current venv
+This MCP server requires Lacework credentials via environment variables.
 
-echo $VIRTUAL_ENV
+### 1) Environment Configuration
+Create a `.env` file with required Lacework credentials:
+```
+LW_ACCOUNT=your-account-name
+LW_KEY_ID=your-key-id
+LW_SECRET=your-secret-key
+LW_SUBACCOUNT=optional-subaccount
+LW_EXPIRY=3600
+```
 
-### 1. Create and Setup Virtual Environment
+The server loads `.env` automatically via `python-dotenv`.
+
+## Run with Python (local)
+
+### Create and Setup Virtual Environment
 ```bash
 # Create new virtual environment
 python3.11 -m venv mcpvenv
@@ -20,45 +31,41 @@ source mcpvenv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Environment Configuration
-Create a `.env` file with required Lacework credentials:
-```
-LW_ACCOUNT=your-account-name
-LW_KEY_ID=your-key-id
-LW_SECRET=your-secret-key
-LW_SUBACCOUNT=optional-subaccount
-LW_EXPIRY=3600
-```
-
-### 3. Run the Application
+### Run the Application
 ```bash
-# Run your script
-python3.11 your_script.py
-
-# Or run MCP server directly
-python3.11 server.py
-
-# Or with full path
-~/.venv/bin/python3.11 server.py
+python3.11 lql_mcp_server.py
 ```
 
-### 4. Deactivate Environment
+## Run with Docker
+
+### Docker Compose (recommended)
+Build + run the MCP server:
+```bash
+docker compose build
+docker compose run --rm lql-mcp
+```
+
+Note: this MCP server communicates over stdio, so Compose enables `tty`/`stdin_open`.
+
+### Plain Docker
+```bash
+docker build -t forticnapp-lql-mcp:local .
+docker run --rm -it --env-file .env forticnapp-lql-mcp:local
+```
+
+### Deactivate Environment
 ```bash
 deactivate
 ```
 
 ## Project Structure
 ```
-lacework_mcp/
-├── .env                    # Environment variables (not in git)
-├── .gitignore             # Git ignore file
+.
+├── lql_mcp_server.py      # Main MCP server
 ├── requirements.txt       # Python dependencies
-├── lql_mcp_server.py.py             # Main MCP server
-├── mcpvenv/              # Virtual environment (not in git)
-│   ├── bin/
-│   │   └── activate
-│   └── lib/
-└── README.md             # This file
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
 ```
 
 ## Development Workflow
